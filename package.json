@@ -7,7 +7,8 @@
     "dev": "concurrently \"node --watch server/index.js\" \"vite --force\"",
     "build": "vite build",
     "preview": "vite preview",
-    "server": "node server/index.js"
+    "server": "node server/index.js",
+    "sync": "node scripts/sync-static.js"
   },
   "dependencies": {
     "@gsap/react": "^2.1.1",
