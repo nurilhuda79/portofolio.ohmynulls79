@@ -18,7 +18,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route
-        path="/control-x7k29"
+        path="/ohmynulls.control"
         element={
           <Suspense fallback={<AdminFallback />}>
             <AdminPage />
