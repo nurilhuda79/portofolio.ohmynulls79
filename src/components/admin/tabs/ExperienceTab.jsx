@@ -258,7 +258,7 @@ export default function ExperienceTab({
       {/* Add / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className={`w-full max-w-lg rounded-3xl p-6 md:p-8 border shadow-2xl max-h-[90vh] overflow-y-auto ${
+          <div className={`w-full max-w-lg rounded-3xl p-5 sm:p-6 md:p-8 border shadow-2xl max-h-[90dvh] overflow-y-auto ${
             isDark ? 'bg-neutral-900 border-neutral-800 text-white' : 'bg-white border-neutral-200 text-black'
           }`}>
             <h3 className="text-xl font-display font-black mb-4">
@@ -298,7 +298,7 @@ export default function ExperienceTab({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-mono uppercase tracking-wider opacity-70 mb-1.5">
                     Periode / Tahun

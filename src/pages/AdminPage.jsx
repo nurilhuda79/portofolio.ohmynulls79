@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Lock, AlertCircle, RefreshCw } from 'lucide-react';
+import { Lock, AlertCircle, RefreshCw, CheckCircle2 } from 'lucide-react';
 import AdminSidebar from '../components/admin/AdminSidebar';
 import AdminHeader from '../components/admin/AdminHeader';
 import OverviewTab from '../components/admin/tabs/OverviewTab';
@@ -25,6 +25,7 @@ export default function AdminPage() {
   const [theme, setTheme] = useState(localStorage.getItem('nuril_admin_theme') || 'light');
   const [activeTab, setActiveTab] = useState('overview');
   const [searchQuery, setSearchQuery] = useState('');
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   // Status & Notifications
   const [saveStatus, setSaveStatus] = useState('');
@@ -223,8 +224,8 @@ export default function AdminPage() {
   // ================= RENDER LOGIN IF NOT AUTHENTICATED =================
   if (!token) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center p-6 select-none">
-        <div className="w-full max-w-md p-8 rounded-3xl bg-slate-800/90 border border-white/10 shadow-2xl backdrop-blur-xl">
+      <div className="admin-cms min-h-[100dvh] bg-slate-900 flex items-center justify-center p-4 sm:p-6">
+        <div className="w-full max-w-md p-6 sm:p-8 rounded-3xl bg-slate-800/90 border border-white/10 shadow-2xl backdrop-blur-xl">
           <div className="flex flex-col items-center text-center mb-6">
             <div className="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center font-display font-black text-2xl shadow-lg shadow-emerald-500/30 mb-3">
               N
@@ -242,33 +243,33 @@ export default function AdminPage() {
 
           <form onSubmit={handleLogin} className="space-y-4 text-xs">
             <div>
-              <label className="block text-white/80 font-semibold mb-1">Username</label>
+              <label className="block text-white/80 font-semibold mb-1.5">Username</label>
               <input
                 type="text"
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="nuril"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder-white/30 outline-none focus:border-emerald-500 transition-colors"
+                className="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-white/10 text-white text-base sm:text-sm placeholder-white/30 outline-none focus:border-emerald-500 transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-white/80 font-semibold mb-1">Password</label>
+              <label className="block text-white/80 font-semibold mb-1.5">Password</label>
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder-white/30 outline-none focus:border-emerald-500 transition-colors"
+                className="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-white/10 text-white text-base sm:text-sm placeholder-white/30 outline-none focus:border-emerald-500 transition-colors"
               />
             </div>
 
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] disabled:opacity-50 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30 transition-all mt-2"
+              className="w-full min-h-[44px] py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] disabled:opacity-50 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30 transition-all mt-2"
             >
               {isLoggingIn ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
               <span>{isLoggingIn ? 'Memverifikasi...' : 'Login ke Panel'}</span>
@@ -284,10 +285,10 @@ export default function AdminPage() {
   const unreadMessagesCount = messages.filter((m) => !m.is_read).length;
 
   return (
-    <div className={`min-h-screen p-3 sm:p-5 transition-colors duration-200 select-none bg-[#121624] flex items-center justify-center`}>
-      {/* Outer Curved Container (Matching Gambar 1 "ZP articles") */}
-      <div className="w-full max-w-[1700px] h-[calc(100vh-2.5rem)] rounded-[28px] md:rounded-[36px] bg-[#171c2f] border border-white/10 overflow-hidden flex shadow-2xl">
-        {/* 1. Left Sidebar (Matching Gambar 1 & Gambar 2 Menu) */}
+    <div className="admin-cms min-h-[100dvh] lg:p-5 sm:p-3 transition-colors duration-200 bg-[#121624] flex items-stretch lg:items-center justify-center">
+      {/* Outer Curved Container */}
+      <div className="w-full max-w-[1700px] min-h-[100dvh] sm:min-h-[calc(100dvh-1.5rem)] lg:h-[calc(100dvh-2.5rem)] sm:rounded-[28px] lg:rounded-[36px] bg-[#171c2f] sm:border sm:border-white/10 overflow-hidden flex shadow-2xl">
+        {/* 1. Left Sidebar (Slide-over drawer on mobile, fixed rail on lg+) */}
         <AdminSidebar
           activeTab={activeTab}
           setActiveTab={setActiveTab}
@@ -296,10 +297,12 @@ export default function AdminPage() {
           projectsCount={projects.length}
           designsCount={designs.length}
           theme={theme}
+          mobileOpen={mobileSidebarOpen}
+          onClose={() => setMobileSidebarOpen(false)}
         />
 
-        {/* 2. Central Main Workspace with Top Header & Rounded Content Canvas */}
-        <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#171c2f]">
+        {/* 2. Central Main Workspace */}
+        <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#171c2f]">
           {/* Top Header */}
           <AdminHeader
             searchQuery={searchQuery}
@@ -309,11 +312,12 @@ export default function AdminPage() {
             theme={theme}
             toggleTheme={toggleTheme}
             username="nuril"
+            onOpenMenu={() => setMobileSidebarOpen(true)}
           />
 
-          {/* Active Tab Body Content (Big Rounded Inner Container from Gambar 1) */}
-          <div className="flex-1 p-2 sm:p-3 overflow-hidden flex">
-            <main className={`flex-1 p-6 lg:p-8 overflow-y-auto rounded-[2rem] transition-colors shadow-2xl ${
+          {/* Active Tab Body Content */}
+          <div className="flex-1 p-1.5 sm:p-3 min-h-0 flex">
+            <main className={`flex-1 p-4 sm:p-6 lg:p-8 pb-[max(4.5rem,env(safe-area-inset-bottom))] lg:pb-8 overflow-y-auto rounded-2xl sm:rounded-[2rem] transition-colors shadow-2xl min-w-0 ${
               isDark ? 'bg-dark-950 text-white border border-white/5' : 'bg-[#f8f9fe] text-slate-800 border border-black/5'
             }`}>
               {activeTab === 'overview' && (
@@ -431,6 +435,24 @@ export default function AdminPage() {
           </div>
         </div>
       </div>
+
+      {/* Floating Save Status Toast on Mobile (< md) */}
+      {saveStatus && (
+        <div
+          className={`md:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-4 z-50 flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-xs font-semibold shadow-2xl backdrop-blur-xl border animate-fadeIn ${
+            saveType === 'success'
+              ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/40'
+              : saveType === 'error'
+                ? 'bg-rose-950/90 text-rose-300 border-rose-500/40'
+                : 'bg-amber-950/90 text-amber-300 border-amber-500/40'
+          }`}
+        >
+          {saveType === 'success' && <CheckCircle2 className="w-4 h-4 shrink-0" />}
+          {saveType === 'error' && <AlertCircle className="w-4 h-4 shrink-0" />}
+          {saveType === 'loading' && <RefreshCw className="w-4 h-4 animate-spin shrink-0" />}
+          <span className="truncate">{saveStatus}</span>
+        </div>
+      )}
     </div>
   );
 }

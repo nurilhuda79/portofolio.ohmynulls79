@@ -195,22 +195,24 @@ export default function DesignsTab({
       {/* Modal Form */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-          <div className={`w-full max-w-lg rounded-3xl border flex flex-col overflow-hidden shadow-2xl ${
+          <div className={`w-full max-w-lg max-h-[90dvh] rounded-3xl border flex flex-col overflow-hidden shadow-2xl ${
             isDark ? 'bg-dark-900 border-white/10 text-white' : 'bg-white border-slate-200 text-slate-800'
           }`}>
-            <div className="p-6 border-b border-slate-100 dark:border-white/10 flex items-center justify-between">
+            <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-white/10 flex items-center justify-between shrink-0">
               <h3 className="font-display font-bold text-base">
                 {editingDesign.id ? 'Edit Design' : 'Add Design Item'}
               </h3>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-lg hover:bg-white/10 text-white/60"
+                aria-label="Tutup modal design"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-white/10 text-current opacity-60 hover:opacity-100"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="p-6 space-y-4 text-xs">
+            <form onSubmit={handleSave} className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs">
               <div>
                 <label className="block font-semibold mb-1">Title *</label>
                 <input

@@ -158,8 +158,9 @@ export default function ProjectsTab({
         </div>
 
         <button
+          type="button"
           onClick={handleOpenAdd}
-          className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all"
+          className="min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-all"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Project</span>
@@ -167,12 +168,13 @@ export default function ProjectsTab({
       </div>
 
       {/* Category Pills Filter */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         {categories.map((cat) => (
           <button
+            type="button"
             key={cat}
             onClick={() => setFilter(cat)}
-            className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all ${
+            className={`px-3 py-1.5 rounded-full text-xs font-mono whitespace-nowrap transition-all ${
               filter === cat
                 ? 'bg-emerald-500 text-white font-semibold shadow-xs'
                 : isDark
@@ -294,22 +296,24 @@ export default function ProjectsTab({
       {/* Modal Form */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-          <div className={`w-full max-w-2xl max-h-[90vh] rounded-3xl border flex flex-col overflow-hidden shadow-2xl ${
+          <div className={`w-full max-w-2xl max-h-[90dvh] rounded-3xl border flex flex-col overflow-hidden shadow-2xl ${
             isDark ? 'bg-dark-900 border-white/10 text-white' : 'bg-white border-slate-200 text-slate-800'
           }`}>
-            <div className="p-6 border-b border-slate-100 dark:border-white/10 flex items-center justify-between">
+            <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-white/10 flex items-center justify-between shrink-0">
               <h3 className="font-display font-bold text-base">
                 {editingProject.id ? 'Edit Project' : 'Add New Project'}
               </h3>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-lg hover:bg-white/10 text-white/60"
+                aria-label="Tutup modal project"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-white/10 opacity-60 hover:opacity-100"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="p-6 overflow-y-auto space-y-4 text-xs">
+            <form onSubmit={handleSave} className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block font-semibold mb-1">Project Title *</label>

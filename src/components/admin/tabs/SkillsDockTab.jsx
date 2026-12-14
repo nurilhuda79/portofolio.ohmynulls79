@@ -299,7 +299,7 @@ export default function SkillsDockTab({
       {/* Add / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className={`w-full max-w-lg rounded-3xl p-6 md:p-8 border shadow-2xl ${
+          <div className={`w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-3xl p-5 sm:p-6 md:p-8 border shadow-2xl ${
             isDark ? 'bg-neutral-900 border-neutral-800 text-white' : 'bg-white border-neutral-200 text-black'
           }`}>
             <h3 className="text-xl font-display font-black mb-4">
@@ -328,7 +328,7 @@ export default function SkillsDockTab({
                 <label className="block text-xs font-mono uppercase tracking-wider opacity-70 mb-1.5">
                   Pilih Preset Icon
                 </label>
-                <div className="grid grid-cols-5 gap-2 max-h-36 overflow-y-auto p-2 rounded-xl border border-white/5 bg-black/20">
+                <div className="grid grid-cols-4 sm:grid-cols-5 gap-2 max-h-36 overflow-y-auto p-2 rounded-xl border border-white/5 bg-black/20">
                   {SKILL_PRESETS.map((preset) => (
                     <button
                       type="button"

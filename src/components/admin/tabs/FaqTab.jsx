@@ -221,12 +221,14 @@ export default function FaqTab({ authFetch, showNotification, theme = 'light' })
       {/* Modal Tambah FAQ Baru */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-          <div className={`relative w-full max-w-lg p-6 rounded-3xl border shadow-2xl text-xs ${
+          <div className={`relative w-full max-w-lg max-h-[90dvh] overflow-y-auto p-5 sm:p-6 rounded-3xl border shadow-2xl text-xs ${
             isDark ? 'bg-dark-900 border-white/10 text-white' : 'bg-white border-slate-200 text-slate-800'
           }`}>
             <button
+              type="button"
               onClick={() => setShowAddModal(false)}
-              className="absolute top-5 right-5 p-1.5 rounded-full hover:bg-white/10 text-white/50 hover:text-white transition-colors"
+              aria-label="Tutup modal FAQ"
+              className="absolute top-4 right-4 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full hover:bg-white/10 opacity-60 hover:opacity-100 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>

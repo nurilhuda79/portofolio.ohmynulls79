@@ -102,9 +102,10 @@ export default function ContentTab({
         </div>
 
         <button
+          type="button"
           onClick={handleSaveContent}
           disabled={isSaving}
-          className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 active:scale-95 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all"
+          className="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 active:scale-95 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-all"
         >
           <Save className="w-4 h-4" />
           <span>{isSaving ? 'Menyimpan...' : 'Simpan Semua Perubahan'}</span>
@@ -112,7 +113,7 @@ export default function ContentTab({
       </div>
 
       {/* Category Filter Pills */}
-      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-200/60 dark:bg-dark-900 border border-slate-200/80 dark:border-white/5 overflow-x-auto text-xs font-semibold">
+      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-200/60 dark:bg-dark-900 border border-slate-200/80 dark:border-white/5 overflow-x-auto no-scrollbar text-xs font-semibold">
         {[
           { id: 'all', label: 'Semua Bagian' },
           { id: 'hero', label: '🏠 Home & Hero' },

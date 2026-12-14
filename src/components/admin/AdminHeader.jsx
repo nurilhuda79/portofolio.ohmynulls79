@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, CheckCircle2, AlertCircle, RefreshCw, Eye, Bell, Sun, Moon, ChevronDown } from 'lucide-react';
+import { Search, CheckCircle2, AlertCircle, RefreshCw, Eye, Sun, Moon, Menu } from 'lucide-react';
 
 export default function AdminHeader({
   searchQuery,
@@ -8,30 +8,44 @@ export default function AdminHeader({
   saveType,
   theme = 'light',
   toggleTheme,
-  username = 'nuril'
+  username = 'nuril',
+  onOpenMenu
 }) {
   const isDark = theme === 'dark';
 
   return (
-    <header className="px-6 py-4 flex items-center justify-between bg-[#171c2f] text-white border-b border-white/5 select-none transition-colors duration-200">
-      {/* Search Input Box (Matching Gambar 1 Search Box) */}
-      <div className="relative w-full max-w-sm md:max-w-md">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search..."
-          className="w-full pl-10 pr-4 py-2 rounded-xl text-xs font-sans bg-[#232942] border border-white/10 text-white placeholder-white/40 focus:border-[#fabf35] focus:outline-none transition-all shadow-inner"
-        />
+    <header className="px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 bg-[#171c2f] text-white border-b border-white/5 select-none transition-colors duration-200 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+        {/* Mobile Sidebar Toggle */}
+        <button
+          type="button"
+          onClick={onOpenMenu}
+          aria-label="Buka menu navigasi CMS"
+          className="lg:hidden min-w-[44px] min-h-[44px] px-3 rounded-xl bg-[#232942] hover:bg-[#2c3454] active:bg-[#343d63] text-white border border-white/10 flex items-center justify-center gap-1.5 shrink-0 transition-colors"
+        >
+          <Menu className="w-4 h-4" />
+          <span className="text-xs font-mono font-semibold hidden xs:inline">Menu</span>
+        </button>
+
+        {/* Search Input Box */}
+        <div className="relative flex-1 max-w-sm md:max-w-md min-w-0">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-none" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search..."
+            className="w-full pl-9 pr-3 py-2 min-h-[40px] rounded-xl text-base sm:text-xs font-sans bg-[#232942] border border-white/10 text-white placeholder-white/40 focus:border-[#fabf35] focus:outline-none transition-all shadow-inner"
+          />
+        </div>
       </div>
 
-      {/* Right Controls: Save Status, Notifications, Theme, & User Profile Pill */}
-      <div className="flex items-center gap-3 md:gap-4">
-        {/* Real-time Save status indicator */}
+      {/* Right Controls */}
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {/* Real-time Save status indicator (Desktop/Tablet) */}
         {saveStatus && (
           <div
-            className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium animate-fadeIn ${
+            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium animate-fadeIn ${
               saveType === 'success'
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                 : saveType === 'error'
@@ -52,7 +66,8 @@ export default function AdminHeader({
           target="_blank"
           rel="noreferrer"
           title="Buka Website Publik"
-          className="p-2 rounded-xl bg-[#232942] hover:bg-[#2c3454] text-white/70 hover:text-white border border-white/5 transition-colors"
+          aria-label="Buka Website Publik"
+          className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-[#232942] hover:bg-[#2c3454] text-white/75 hover:text-white border border-white/5 transition-colors"
         >
           <Eye className="w-4 h-4" />
         </a>
@@ -60,33 +75,25 @@ export default function AdminHeader({
         {/* Theme Toggle */}
         {toggleTheme && (
           <button
+            type="button"
             onClick={() => toggleTheme(isDark ? 'light' : 'dark')}
             title={`Ganti ke mode ${isDark ? 'terang' : 'gelap'}`}
-            className="p-2 rounded-xl bg-[#232942] hover:bg-[#2c3454] text-white/70 hover:text-white border border-white/5 transition-colors"
+            aria-label={`Ganti ke mode ${isDark ? 'terang' : 'gelap'}`}
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-[#232942] hover:bg-[#2c3454] text-white/75 hover:text-white border border-white/5 transition-colors"
           >
             {isDark ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-sky-300" />}
           </button>
         )}
 
-        {/* Notification Bell */}
-        <button
-          title="Notifikasi"
-          className="p-2 rounded-xl bg-[#232942] hover:bg-[#2c3454] text-white/70 hover:text-white border border-white/5 transition-colors relative"
-        >
-          <Bell className="w-4 h-4" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500" />
-        </button>
-
-        {/* User Profile Pill (Matching Gambar 1 "Sarah Snow ▾ [Avatar]") */}
-        <div className="flex items-center gap-2 pl-2 py-1 pr-1.5 rounded-full bg-[#232942] border border-white/10 hover:border-white/20 transition-all cursor-pointer">
-          <span className="font-display font-semibold text-xs text-white capitalize pl-2">
+        {/* User Profile Pill */}
+        <div className="flex items-center gap-2 sm:pl-3 sm:py-1 sm:pr-1.5 rounded-full sm:bg-[#232942] sm:border sm:border-white/10">
+          <span className="hidden sm:inline font-display font-semibold text-xs text-white capitalize">
             {username}
           </span>
-          <ChevronDown className="w-3 h-3 text-white/40" />
           <img
             src="/fotocard.png"
             alt={username}
-            className="w-7 h-7 rounded-full object-cover ring-2 ring-[#fabf35]/60 shadow-sm"
+            className="w-8 h-8 sm:w-7 sm:h-7 rounded-full object-cover ring-2 ring-[#fabf35]/60 shadow-sm"
           />
         </div>
       </div>

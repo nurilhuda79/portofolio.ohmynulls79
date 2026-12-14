@@ -72,7 +72,7 @@ export default function MessagesTab({
               <div
                 key={msg.id}
                 onClick={() => handleOpenMessage(msg)}
-                className={`p-5 flex items-center justify-between gap-4 cursor-pointer transition-colors ${
+                className={`p-4 sm:p-5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4 cursor-pointer transition-colors ${
                   !msg.is_read
                     ? isDark
                       ? 'bg-emerald-500/10 hover:bg-emerald-500/15'
@@ -114,8 +114,10 @@ export default function MessagesTab({
                   </span>
 
                   <button
+                    type="button"
                     onClick={(e) => handleDelete(msg.id, e)}
-                    className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors"
+                    aria-label="Hapus pesan"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors"
                     title="Hapus"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -130,30 +132,32 @@ export default function MessagesTab({
       {/* Message Reader Modal */}
       {selectedMessage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-          <div className={`w-full max-w-lg rounded-3xl border flex flex-col overflow-hidden shadow-2xl ${
+          <div className={`w-full max-w-lg max-h-[90dvh] rounded-3xl border flex flex-col overflow-hidden shadow-2xl ${
             isDark ? 'bg-dark-900 border-white/10 text-white' : 'bg-white border-slate-200 text-slate-800'
           }`}>
-            <div className="p-6 border-b border-slate-100 dark:border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs">
+            <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-white/10 flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shrink-0">
                   {selectedMessage.name?.[0]?.toUpperCase() || 'M'}
                 </div>
-                <div>
-                  <h4 className="font-display font-bold text-sm leading-none">{selectedMessage.name}</h4>
-                  <span className={`text-[11px] font-mono ${isDark ? 'text-white/50' : 'text-slate-400'}`}>
+                <div className="min-w-0">
+                  <h4 className="font-display font-bold text-sm leading-none truncate">{selectedMessage.name}</h4>
+                  <span className={`text-[11px] font-mono block truncate ${isDark ? 'text-white/50' : 'text-slate-400'}`}>
                     {selectedMessage.email}
                   </span>
                 </div>
               </div>
               <button
+                type="button"
                 onClick={() => setSelectedMessage(null)}
-                className="p-1 rounded-lg hover:bg-white/10 text-white/60"
+                aria-label="Tutup pesan"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-white/10 opacity-60 hover:opacity-100 shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 space-y-4 text-xs">
+            <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs">
               <div className={`text-[11px] font-mono flex items-center gap-1.5 ${isDark ? 'text-white/40' : 'text-slate-400'}`}>
                 <Calendar className="w-3.5 h-3.5" />
                 <span>{selectedMessage.created_at ? new Date(selectedMessage.created_at).toLocaleString('id-ID') : 'Tanggal tidak tersedia'}</span>

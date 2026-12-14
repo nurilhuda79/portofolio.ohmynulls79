@@ -45,18 +45,20 @@ export default function OverviewTab({
             <p className="text-xs sm:text-sm text-[#171c2f]/80 leading-relaxed font-medium">
               Selamat datang kembali di panel studio. Kelola karya digital, respons pesan calon klien, dan pantau performa website Anda secara terpusat.
             </p>
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
+                type="button"
                 onClick={() => setActiveTab('projects')}
-                className="px-5 py-2.5 rounded-xl bg-[#171c2f] hover:bg-[#232942] text-white text-xs font-bold transition-all shadow-md hover:scale-105 active:scale-95 flex items-center gap-2"
+                className="min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl bg-[#171c2f] hover:bg-[#232942] text-white text-xs font-bold transition-all shadow-md hover:scale-105 active:scale-95 flex items-center gap-2"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Tambah Proyek Baru</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => setActiveTab('home')}
-                className="px-4 py-2.5 rounded-xl bg-white/40 hover:bg-white/60 text-[#171c2f] text-xs font-bold transition-all"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white/40 hover:bg-white/60 text-[#171c2f] text-xs font-bold transition-all"
               >
                 Edit Hero Section
               </button>
