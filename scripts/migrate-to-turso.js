@@ -80,3 +80,4 @@ for (const table of tables) {
 
 console.log('Migrated local SQLite database to Turso:', summary);
 process.exit(0);
+
