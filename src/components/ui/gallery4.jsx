@@ -80,17 +80,17 @@ export const Gallery4 = ({
   const displayItems = items && items.length > 0 ? items : defaultData;
 
   return (
-    <section id="works" className="py-28 md:py-36 bg-[#09090b] text-white overflow-hidden relative border-t border-white/5">
+    <section id="works" className="py-16 sm:py-24 md:py-36 bg-[#09090b] text-white overflow-hidden relative border-t border-white/5">
       <div id="projects" className="absolute -top-20" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16">
-        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 md:mb-14">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-16">
+        <div className="mb-8 sm:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 md:mb-14">
           <div className="flex flex-col gap-3">
             <div
-              className="font-mono text-xs uppercase tracking-[0.4em] mb-1 flex items-center gap-2"
+              className="font-mono text-xs uppercase tracking-[0.25em] sm:tracking-[0.4em] mb-1 flex items-center gap-2"
               style={{ color: tagColor }}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse shrink-0" />
               <span>{tag}</span>
             </div>
             <h2 className="font-display font-black text-4xl sm:text-6xl md:text-7xl tracking-tight text-white">
@@ -102,26 +102,28 @@ export const Gallery4 = ({
           </div>
 
           {/* Navigation arrow buttons */}
-          <div className="hidden shrink-0 gap-3 md:flex">
+          <div className="flex shrink-0 gap-3 self-end md:self-auto">
             <Button
               size="icon"
               variant="outline"
+              aria-label="Project sebelumnya"
               onClick={() => {
                 carouselApi?.scrollPrev();
               }}
               disabled={!canScrollPrev}
-              className="h-12 w-12 rounded-full bg-white/5 border-white/10 text-white hover:bg-white/15 hover:border-white/25 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+              className="h-11 w-11 md:h-12 md:w-12 rounded-full bg-white/5 border-white/10 text-white hover:bg-white/15 hover:border-white/25 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
             >
               <ArrowLeft className="h-5 w-5" />
             </Button>
             <Button
               size="icon"
               variant="outline"
+              aria-label="Project berikutnya"
               onClick={() => {
                 carouselApi?.scrollNext();
               }}
               disabled={!canScrollNext}
-              className="h-12 w-12 rounded-full bg-white/5 border-white/10 text-white hover:bg-white/15 hover:border-white/25 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+              className="h-11 w-11 md:h-12 md:w-12 rounded-full bg-white/5 border-white/10 text-white hover:bg-white/15 hover:border-white/25 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
             >
               <ArrowRight className="h-5 w-5" />
             </Button>
@@ -130,12 +132,12 @@ export const Gallery4 = ({
       </div>
 
       {/* Carousel Track */}
-      <div className="w-full">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-16">
         <Carousel
           setApi={setCarouselApi}
           opts={{
             align: "start",
-            loop: true,
+            loop: displayItems.length > 1,
             breakpoints: {
               "(max-width: 768px)": {
                 dragFree: true,
@@ -143,75 +145,100 @@ export const Gallery4 = ({
             },
           }}
         >
-          <CarouselContent className="ml-0 px-6 md:px-16 2xl:ml-[max(4rem,calc(50vw-700px))]">
-            {displayItems.map((item, index) => (
-              <CarouselItem
-                key={item.id || index}
-                className="max-w-[320px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[440px] pl-5"
-              >
-                <a
-                  href={item.href || item.live_url || item.repository_url || "#"}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group rounded-3xl block h-full select-none"
-                >
-                  <div className="group relative h-full min-h-[30rem] max-w-full overflow-hidden rounded-3xl border border-white/10 bg-zinc-900 shadow-2xl transition-all duration-300 hover:border-white/25 hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
-                    <img
-                      src={item.image || item.cover_image || "/project-bangkit.png"}
-                      alt={item.title}
-                      className="absolute h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 h-full bg-gradient-to-t from-black via-black/50 to-transparent" />
-                    
-                    <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-7 text-white md:p-8">
-                      {(item.category || item.year) && (
-                        <div className="mb-3 flex items-center gap-2">
-                          {item.category && (
-                            <span className="font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-black/60 border border-white/10 backdrop-blur-md text-white/90">
-                              {item.category}
-                            </span>
-                          )}
-                          {item.year && (
-                            <span className="font-mono text-[10px] text-white/50">
-                              {item.year}
-                            </span>
-                          )}
-                        </div>
-                      )}
+          <CarouselContent>
+            {displayItems.map((item, index) => {
+              const targetHref = item.href || item.live_url || item.repository_url;
+              const hasRealUrl = Boolean(targetHref && targetHref !== '#');
+              const cardBody = (
+                <div className="group relative h-full min-h-[24rem] sm:min-h-[30rem] max-w-full overflow-hidden rounded-3xl border border-white/10 bg-zinc-900 shadow-2xl transition-all duration-300 hover:border-white/25 hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+                  <img
+                    src={item.image || item.cover_image || "/project-bangkit.png"}
+                    alt={item.title}
+                    className="absolute h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 h-full bg-gradient-to-t from-black via-black/55 to-transparent" />
 
-                      <div className="mb-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">
-                        {item.title}
+                  <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-6 text-white md:p-8">
+                    {(item.category || item.year) && (
+                      <div className="mb-3 flex flex-wrap items-center gap-2">
+                        {item.category && (
+                          <span className="font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-black/60 border border-white/10 backdrop-blur-md text-white/90">
+                            {item.category}
+                          </span>
+                        )}
+                        {item.year && (
+                          <span className="font-mono text-[10px] text-white/60">
+                            {item.year}
+                          </span>
+                        )}
                       </div>
+                    )}
 
-                      <div className="mb-6 line-clamp-2 text-xs sm:text-sm text-white/70 leading-relaxed font-sans">
+                    <div className="mb-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">
+                      {item.title}
+                    </div>
+
+                    { (item.description || item.short_description) && (
+                      <div className="mb-5 line-clamp-2 text-xs sm:text-sm text-white/75 leading-relaxed font-sans">
                         {item.description || item.short_description}
                       </div>
+                    )}
 
+                    {hasRealUrl && (
                       <div className="flex items-center text-xs font-semibold text-white/90 group-hover:text-white transition-colors">
                         <span>Lihat Detail Project</span>
                         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1.5" />
                       </div>
-                    </div>
+                    )}
                   </div>
-                </a>
-              </CarouselItem>
-            ))}
+                </div>
+              );
+
+              return (
+                <CarouselItem
+                  key={item.id || index}
+                  className="basis-[86%] sm:basis-[360px] md:basis-[400px] lg:basis-[440px]"
+                >
+                  {hasRealUrl ? (
+                    <a
+                      href={targetHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group rounded-3xl block h-full select-none"
+                    >
+                      {cardBody}
+                    </a>
+                  ) : (
+                    <div className="group rounded-3xl block h-full select-none">
+                      {cardBody}
+                    </div>
+                  )}
+                </CarouselItem>
+              );
+            })}
           </CarouselContent>
         </Carousel>
 
-        {/* Carousel indicator dots */}
-        <div className="mt-10 flex justify-center gap-2">
-          {displayItems.map((_, index) => (
-            <button
-              key={index}
-              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                currentSlide === index ? "w-8 bg-white" : "w-2 bg-white/20 hover:bg-white/40"
-              }`}
-              onClick={() => carouselApi?.scrollTo(index)}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
-        </div>
+        {/* Carousel indicator dots (44px tall touch targets) */}
+        {displayItems.length > 1 && (
+          <div className="mt-6 sm:mt-8 flex justify-center gap-1">
+            {displayItems.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                className="min-w-[32px] min-h-[44px] flex items-center justify-center cursor-pointer"
+                onClick={() => carouselApi?.scrollTo(index)}
+                aria-label={`Go to slide ${index + 1}`}
+              >
+                <span
+                  className={`h-2 rounded-full transition-all duration-300 block ${
+                    currentSlide === index ? "w-8 bg-white" : "w-2 bg-white/25 hover:bg-white/45"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -8,10 +8,21 @@
   align-items: center;
   transform: scale(1);
   transform-origin: center;
+  touch-action: pan-y;
+}
+
+.lanyard-wrapper canvas {
+  touch-action: pan-y !important;
 }
 
 @media (max-width: 768px) {
   .lanyard-wrapper {
-    height: 520px;
+    height: 440px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lanyard-wrapper {
+    height: 380px;
   }
 }

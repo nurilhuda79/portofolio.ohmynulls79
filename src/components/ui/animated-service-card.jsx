@@ -29,7 +29,7 @@ export const ServiceCard = ({ service, index }) => {
     <motion.div
       variants={cardVariants}
       className={cn(
-        "relative flex h-[460px] w-full flex-col justify-between overflow-hidden rounded-[2rem] p-8 border transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl group",
+        "relative flex min-h-[340px] sm:min-h-[420px] md:h-[460px] w-full flex-col justify-between overflow-hidden rounded-3xl sm:rounded-[2rem] p-6 sm:p-8 border transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl group",
         service.gradient || "bg-gradient-to-br from-white via-slate-50 to-slate-100 border-black/10 shadow-md text-black"
       )}
     >
@@ -75,7 +75,7 @@ export const ServiceCarousel = ({ services = [] }) => {
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4">
+    <div className="w-full max-w-7xl mx-auto px-5 sm:px-6 md:px-16">
       <Carousel
         ref={ref}
         opts={{
@@ -91,8 +91,8 @@ export const ServiceCarousel = ({ services = [] }) => {
         >
           <CarouselContent>
             {services.map((service, index) => (
-              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                <div className="p-2">
+              <CarouselItem key={index} className="basis-[86%] sm:basis-1/2 lg:basis-1/3">
+                <div className="py-2 pr-1">
                   <ServiceCard service={service} index={index} />
                 </div>
               </CarouselItem>
@@ -101,7 +101,7 @@ export const ServiceCarousel = ({ services = [] }) => {
         </motion.div>
 
         {/* Carousel Prev & Next Controls */}
-        <div className="flex items-center justify-end gap-3 mt-8 pr-2">
+        <div className="flex items-center justify-end gap-3 mt-6 sm:mt-8">
           <CarouselPrevious className="static translate-y-0 h-11 w-11 rounded-full bg-black/5 hover:bg-black/10 text-black border border-black/10 hover:border-black/20 shadow-sm transition-all cursor-pointer" />
           <CarouselNext className="static translate-y-0 h-11 w-11 rounded-full bg-black/5 hover:bg-black/10 text-black border border-black/10 hover:border-black/20 shadow-sm transition-all cursor-pointer" />
         </div>

@@ -6,6 +6,20 @@
   --color-neon: oklch(0.92 0.23 128);
 }
 
+/* Prevent horizontal leak without breaking position: sticky or GSAP pinning */
+html, body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Custom text selection */
 ::selection {
   background-color: var(--color-neon);

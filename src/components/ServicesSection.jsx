@@ -90,12 +90,12 @@ export default function ServicesSection({ content }) {
   const services = parseJsonList(content?.services_json || content?.services_list, defaultServices);
 
   return (
-    <section id="services" className="relative py-28 md:py-36 bg-[#f4f4f0] text-black overflow-hidden transition-colors duration-500">
+    <section id="services" className="relative py-16 sm:py-24 md:py-36 bg-[#f4f4f0] text-black overflow-hidden transition-colors duration-500">
       <div id="what-i-do" className="absolute -top-20" />
 
       {/* The SVG viewBox is 1200x520 but the crossed bands only use the middle ~45%,
           so negative margins crop the empty top/bottom and the wrapper clips it. */}
-      <div className="relative w-full overflow-hidden mb-12 md:mb-16">
+      <div className="relative w-full overflow-hidden mb-8 sm:mb-12 md:mb-16">
         <TextLoop
           style={{ margin: '-10% 0' }}
           text="ohmynulls ✦ dev"
@@ -105,13 +105,13 @@ export default function ServicesSection({ content }) {
           separator="✦"
           curviness={90}
           tilt={0}
-          fontSize={40}
+          fontSize={46}
           fontWeight={800}
           letterSpacing={1}
           uppercase
           ribbon
           ribbonColor="#ff5a36"
-          ribbonWidth={76}
+          ribbonWidth={84}
           edgeFade={0}
           cross
           crossAngle={14}
@@ -123,9 +123,9 @@ export default function ServicesSection({ content }) {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 mb-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-16 mb-8 sm:mb-12">
         <div>
-          <div className="font-mono text-xs uppercase tracking-[0.4em] text-black/50 mb-3">
+          <div className="font-mono text-xs uppercase tracking-[0.25em] sm:tracking-[0.4em] text-black/50 mb-3">
             {content?.tag_services || '// 002 - disciplines & capability'}
           </div>
           <h2 className="font-display font-black text-4xl sm:text-6xl md:text-7xl tracking-tight text-black">

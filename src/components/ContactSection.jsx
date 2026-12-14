@@ -54,37 +54,39 @@ export default function ContactSection({ content }) {
   };
 
   return (
-    <section id="contact" className="relative py-32 md:py-44 bg-[#f4f4f0] text-black px-6 md:px-16 overflow-hidden">
+    <section id="contact" className="relative py-20 sm:py-28 md:py-44 bg-[#f4f4f0] text-black px-5 sm:px-6 md:px-16 overflow-hidden">
       <div className="max-w-5xl mx-auto flex flex-col items-center text-center">
         {/* Availability Badge */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/5 border border-black/5 font-mono text-xs uppercase tracking-widest text-black/60 mb-8">
+        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/5 border border-black/5 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-black/60 mb-6 sm:mb-8">
           <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
           <span>{content?.tag_contact || content?.contact_tag || '// 006 - direct transmission'}</span>
         </div>
 
         {/* Big Bold Headline */}
-        <h2 className="font-display font-black text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-[0.95] tracking-tight text-black mb-8">
+        <h2 className="font-display font-black text-4xl sm:text-7xl md:text-8xl lg:text-9xl leading-[0.98] sm:leading-[0.95] tracking-tight text-black mb-6 sm:mb-8">
           {content?.contact_headline_1 || "Let's make"} <br />
           <span className="relative inline-block mt-2">
-            <span className="relative z-10 px-4 py-1 text-black font-extrabold">
+            <span className="relative z-10 px-3 sm:px-4 py-1 text-black font-extrabold">
               {content?.contact_headline_2 || 'something loud.'}
             </span>
-            <span className="absolute inset-0 bg-neon rounded-2xl transform -rotate-1 shadow-[0_10px_35px_oklch(0.92_0.23_128_/_0.5)]" />
+            <span className="absolute inset-0 bg-neon rounded-xl sm:rounded-2xl transform -rotate-1 shadow-[0_10px_35px_oklch(0.92_0.23_128_/_0.5)]" />
           </span>
         </h2>
 
         {/* Subtext */}
-        <p className="max-w-2xl text-black/70 text-base sm:text-lg md:text-xl font-sans leading-relaxed mb-14">
+        <p className="max-w-2xl text-black/70 text-sm sm:text-lg md:text-xl font-sans leading-relaxed mb-10 sm:mb-14">
           {content?.contact_subtext ||
             'Bawa idemu, kita filter, kita bangun. Reply-nya cepet, apalagi kalau kamu suka ngobrol soal desain, security, atau kopi.'}
         </p>
 
         {/* Floating Dock Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-3 p-2.5 rounded-2xl bg-white border border-black/10 shadow-[0_20px_50px_rgba(0,0,0,0.08)]">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-2 sm:p-2.5 rounded-2xl bg-white border border-black/10 shadow-[0_20px_50px_rgba(0,0,0,0.08)] max-w-full">
           {/* Email */}
           <button
+            type="button"
             onClick={() => setShowForm(!showForm)}
-            className="flex items-center justify-center w-12 h-12 rounded-xl bg-black/5 hover:bg-black/10 text-black/60 hover:text-black transition-all"
+            aria-label="Kirim Pesan Langsung"
+            className="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-black/5 hover:bg-black/10 text-black/60 hover:text-black transition-all"
             title="Kirim Pesan Langsung"
           >
             <Mail className="w-5 h-5" />
@@ -95,7 +97,8 @@ export default function ContactSection({ content }) {
             href={content?.linkedin || 'https://linkedin.com'}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center w-12 h-12 rounded-xl bg-black/5 hover:bg-black/10 text-black/60 hover:text-[#0A66C2] transition-all"
+            aria-label="LinkedIn"
+            className="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-black/5 hover:bg-black/10 text-black/60 hover:text-[#0A66C2] transition-all"
             title="LinkedIn"
           >
             <LinkedInIcon />
@@ -106,7 +109,8 @@ export default function ContactSection({ content }) {
             href={content?.github || 'https://github.com'}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center w-12 h-12 rounded-xl bg-black/5 hover:bg-black/10 text-black/60 hover:text-black transition-all"
+            aria-label="GitHub"
+            className="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-black/5 hover:bg-black/10 text-black/60 hover:text-black transition-all"
             title="GitHub"
           >
             <GitHubIcon />
@@ -117,7 +121,8 @@ export default function ContactSection({ content }) {
             href={content?.instagram || 'https://instagram.com'}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center w-12 h-12 rounded-xl bg-black/5 hover:bg-black/10 text-black/60 hover:text-[#E1306C] transition-all"
+            aria-label="Instagram"
+            className="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-black/5 hover:bg-black/10 text-black/60 hover:text-[#E1306C] transition-all"
             title="Instagram"
           >
             <InstagramIcon />
@@ -128,7 +133,7 @@ export default function ContactSection({ content }) {
             href={content?.whatsapp || 'https://wa.me/6282135316066'}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-neon text-black font-display font-bold text-sm tracking-wide hover:bg-black hover:text-white transition-all duration-300 shadow-[0_4px_20px_oklch(0.92_0.23_128_/_0.4)] group"
+            className="min-h-[44px] inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-neon text-black font-display font-bold text-sm tracking-wide hover:bg-black hover:text-white transition-all duration-300 shadow-[0_4px_20px_oklch(0.92_0.23_128_/_0.4)] group"
           >
             <MessageCircle className="w-5 h-5 group-hover:rotate-12 transition-transform" />
             <span>WhatsApp</span>
@@ -137,7 +142,7 @@ export default function ContactSection({ content }) {
 
         {/* Expandable Direct Contact Form */}
         {showForm && (
-          <div className="w-full max-w-lg mt-10 p-8 rounded-3xl bg-white border border-black/10 shadow-2xl text-left animate-fadeIn">
+          <div className="w-full max-w-lg mt-8 sm:mt-10 p-5 sm:p-8 rounded-3xl bg-white border border-black/10 shadow-2xl text-left animate-fadeIn">
             <h3 className="font-display font-bold text-2xl mb-2 text-black">Tinggalkan Pesan</h3>
             <p className="text-black/60 text-sm mb-6">Pesan langsung masuk ke dashboard admin saya.</p>
 
@@ -161,7 +166,7 @@ export default function ContactSection({ content }) {
                     required
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-black/10 focus:border-black outline-none font-sans text-sm bg-black/5 focus:bg-white transition-all"
+                    className="w-full px-4 py-2.5 rounded-xl border border-black/10 focus:border-black outline-none font-sans text-base sm:text-sm bg-black/5 focus:bg-white transition-all"
                     placeholder="Nama Anda"
                   />
                 </div>
@@ -172,7 +177,7 @@ export default function ContactSection({ content }) {
                     required
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-black/10 focus:border-black outline-none font-sans text-sm bg-black/5 focus:bg-white transition-all"
+                    className="w-full px-4 py-2.5 rounded-xl border border-black/10 focus:border-black outline-none font-sans text-base sm:text-sm bg-black/5 focus:bg-white transition-all"
                     placeholder="nama@email.com"
                   />
                 </div>
@@ -183,14 +188,14 @@ export default function ContactSection({ content }) {
                     rows="3"
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-black/10 focus:border-black outline-none font-sans text-sm bg-black/5 focus:bg-white transition-all resize-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-black/10 focus:border-black outline-none font-sans text-base sm:text-sm bg-black/5 focus:bg-white transition-all resize-none"
                     placeholder="Ceritakan project atau idemu..."
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 rounded-xl bg-black text-white hover:bg-neon hover:text-black font-display font-bold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+                  className="min-h-[44px] w-full py-3 rounded-xl bg-black text-white hover:bg-neon hover:text-black font-display font-bold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isSubmitting ? 'Mengirim...' : 'Kirim Sekarang'}</span>

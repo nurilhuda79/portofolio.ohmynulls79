@@ -70,22 +70,22 @@ export default function ExperienceSection({ content }) {
   const experiences = parseExperiences(content?.experiences_json);
 
   return (
-    <section id="experience" className="relative py-28 md:py-36 bg-black text-white overflow-hidden border-t border-white/10">
+    <section id="experience" className="relative py-16 sm:py-24 md:py-36 bg-black text-white overflow-hidden border-t border-white/10">
       {/* Background glow effects */}
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-emerald-500/5 blur-[160px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 left-0 w-[500px] h-[500px] bg-cyan-500/5 blur-[160px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/4 right-0 w-[min(500px,100vw)] h-[360px] md:h-[500px] bg-emerald-500/5 blur-[160px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-1/4 left-0 w-[min(500px,100vw)] h-[360px] md:h-[500px] bg-cyan-500/5 blur-[160px] rounded-full pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-16">
         {/* Section Header */}
-        <div className="max-w-2xl mb-16">
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.4em] text-neon mb-3">
-            <GraduationCap className="w-4 h-4 text-neon" />
+        <div className="max-w-2xl mb-10 sm:mb-16">
+          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] sm:tracking-[0.4em] text-neon mb-3">
+            <GraduationCap className="w-4 h-4 text-neon shrink-0" />
             <span>{content?.tag_experience || '// 004 - journey & campus involvement'}</span>
           </div>
-          <h2 className="font-display font-black text-4xl sm:text-6xl md:text-7xl tracking-tight text-white">
+          <h2 className="font-display font-black text-3xl sm:text-6xl md:text-7xl tracking-tight text-white">
             {content?.experience_title || 'Experience & Organizations.'}
           </h2>
-          <p className="max-w-xl text-neutral-400 text-sm md:text-base leading-relaxed mt-4 font-sans">
+          <p className="max-w-xl text-neutral-400 text-sm md:text-base leading-relaxed mt-3 sm:mt-4 font-sans">
             {content?.experience_subtitle || 'Jejak langkah di dunia kampus, organisasi mahasiswa, kepanitiaan, hingga program akselerasi teknologi.'}
           </p>
         </div>

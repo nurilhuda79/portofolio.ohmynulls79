@@ -51,7 +51,7 @@ const dockNavLinkVariants = cva(
 );
 
 const dockNavIconVariants = cva(
-  'h-12 w-12 md:h-14 md:w-14 object-contain rounded-xl p-1.5 transition-transform drop-shadow-md'
+  'h-full w-full object-contain rounded-xl p-1 transition-transform drop-shadow-md flex items-center justify-center'
 );
 
 const dockNavTooltipVariants = cva(
@@ -118,8 +118,49 @@ export function DockNav({
       };
 
   return (
-    <nav className={cn(dockNavVariants({ align, className }))} {...props}>
-      <ul className={dockNavListVariants({ align })}>
+    <nav className={cn(dockNavVariants({ align, className }))} aria-label="Software dan toolkit" {...props}>
+      {/* Mobile / Touch Grid: prevents horizontal clipping and shows labels directly without hover */}
+      <ul className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 w-full max-w-md mx-auto md:hidden list-none p-3 rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-xl shadow-2xl shadow-black/50">
+        {items.map((item, index) => {
+          const itemKey = `mobile-${item.label}-${item.href ?? index}`;
+          const cardContent = (
+            <div className="flex flex-col items-center justify-center gap-1.5 w-full py-2 px-1 rounded-xl bg-white/[0.04] border border-white/10 active:scale-95 transition-transform min-h-[72px]">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden p-1">
+                <DockNavItemIcon
+                  alt={item.alt}
+                  icon={item.icon}
+                  iconSrc={item.iconSrc}
+                  label={item.label}
+                />
+              </div>
+              <span className="font-mono text-[10px] text-white/80 leading-tight truncate max-w-full px-1">
+                {item.label}
+              </span>
+            </div>
+          );
+
+          return (
+            <li key={itemKey} className="min-w-0">
+              {item.href ? (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full select-none"
+                  title={`Buka ${item.label}`}
+                >
+                  {cardContent}
+                </a>
+              ) : (
+                cardContent
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      {/* Desktop Magnifying Dock */}
+      <ul className={cn(dockNavListVariants({ align }), 'hidden md:flex')}>
         {items.map((item, index) => {
           const isHovered = hoveredIndex === index;
           const itemKey = `${item.label}-${item.href ?? index}`;

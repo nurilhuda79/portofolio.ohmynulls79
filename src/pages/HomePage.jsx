@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Preloader from '../components/Preloader';
 import CustomCursor from '../components/CustomCursor';
 import DynamicIslandNav from '../components/DynamicIslandNav';
@@ -41,8 +43,12 @@ export default function HomePage() {
     }).catch(() => {});
   }, []);
 
-  // Initialize Lenis smooth scroll
+  // Initialize Lenis smooth scroll on desktop pointer devices; keep native touch scroll on mobile
   useEffect(() => {
+    const isTouchOrSmall =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+    if (isTouchOrSmall) return;
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -53,14 +59,17 @@ export default function HomePage() {
     });
 
     window.__lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
 
+    let rafId;
     function raf(time) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
       delete window.__lenis;
     };

@@ -74,10 +74,10 @@ export default function Preloader({ onComplete, finalWord = 'Nuril.' }) {
       <div className="absolute w-[450px] h-[450px] rounded-full bg-[oklch(0.92_0.23_128)]/15 blur-[130px] pointer-events-none" />
 
       {/* Center Animated Greeting */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-[160px]">
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-[140px] px-6 text-center">
         <h1
           key={current.text}
-          className={`font-display text-6xl md:text-8xl font-black tracking-tight transition-all duration-200 transform scale-100 ${
+          className={`font-display text-4xl sm:text-6xl md:text-8xl font-black tracking-tight transition-all duration-200 transform scale-100 ${
             current.isFinal ? 'text-white' : 'text-neon'
           }`}
           style={{ textShadow: '0 0 35px oklch(0.92 0.23 128 / 0.4)' }}
@@ -94,7 +94,7 @@ export default function Preloader({ onComplete, finalWord = 'Nuril.' }) {
       </div>
 
       {/* Bottom Progress Bar & Percentage */}
-      <div className="absolute bottom-10 left-8 right-8 md:left-24 md:right-24 flex items-center justify-between gap-6">
+      <div className="absolute bottom-[max(2rem,env(safe-area-inset-bottom))] left-6 right-6 sm:left-8 sm:right-8 md:left-24 md:right-24 flex items-center justify-between gap-6">
         <div className="flex-1 h-[2px] bg-white/10 rounded-full overflow-hidden">
           <div
             className="h-full bg-neon transition-all duration-150 ease-out"

@@ -42,30 +42,30 @@ export default function SkillsDockSection({ content }) {
   }));
 
   return (
-    <section id="skills" className="relative py-20 bg-neutral-950 text-white overflow-hidden border-t border-b border-white/5">
+    <section id="skills" className="relative py-16 md:py-24 bg-neutral-950 text-white overflow-hidden border-t border-b border-white/5">
       {/* Background ambient lighting */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-emerald-500/10 blur-[130px] rounded-full" />
-        <div className="absolute top-1/3 left-1/4 w-[400px] h-[200px] bg-indigo-500/10 blur-[120px] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(600px,120vw)] h-[240px] md:h-[300px] bg-emerald-500/10 blur-[130px] rounded-full" />
+        <div className="absolute top-1/3 left-1/4 w-[min(400px,100vw)] h-[200px] bg-indigo-500/10 blur-[120px] rounded-full" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 md:px-16 flex flex-col items-center text-center">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 md:px-16 flex flex-col items-center text-center">
         {/* Section Header */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-neon uppercase tracking-wider mb-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-mono text-neon uppercase tracking-wider mb-4">
           <span className="w-1.5 h-1.5 rounded-full bg-neon animate-pulse" />
           <span>{content?.tag_skills || '// 003 - digital stack & tools'}</span>
         </div>
 
-        <h2 className="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-tight text-white mb-4">
+        <h2 className="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-tight text-white mb-3 sm:mb-4">
           {content?.skills_dock_title || 'Software & Everyday Toolkit'}
         </h2>
 
-        <p className="max-w-xl text-white/60 text-sm md:text-base leading-relaxed mb-10">
+        <p className="max-w-xl text-white/60 text-sm md:text-base leading-relaxed mb-8 sm:mb-10">
           {content?.skills_dock_subtitle || 'Aplikasi dan ekosistem kreatif yang biasa saya gunakan untuk merancang visual, mengedit video, hingga deployment sistem.'}
         </p>
 
-        {/* Interactive macOS-Style Dock */}
-        <div className="w-full flex items-center justify-center py-4 px-2">
+        {/* Interactive macOS-Style Dock (grid on mobile, dock on md+) */}
+        <div className="w-full flex items-center justify-center py-2 sm:py-4">
           <DockNav
             className="w-full max-w-4xl"
             items={dockNavItems}
